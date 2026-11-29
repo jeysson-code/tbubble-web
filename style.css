@@ -53,6 +53,12 @@ section.wrap { padding-block: 72px; }
 .clip video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; background: #0b0d12; box-shadow: 0 10px 30px rgba(0,0,0,.14); }
 .clip figcaption { color: var(--fg2); font-size: 14px; display: flex; flex-direction: column; gap: 2px; }
 .clip figcaption b { color: var(--fg); font-weight: 600; }
+/* En el móvil, una fila que se desliza: un clip a la vista y el siguiente asomando (antes, cuatro a todo el ancho) */
+@media (max-width: 640px) {
+  .clips { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; margin-inline: -20px; padding: 0 20px 8px; scroll-padding-inline: 20px; scrollbar-width: none; }
+  .clips::-webkit-scrollbar { display: none; }
+  .clip { flex: 0 0 78%; scroll-snap-align: start; }
+}
 .steps { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; counter-reset: s; }
 .steps li { counter-increment: s; display: flex; flex-direction: column; gap: 8px; }
 .steps li::before { content: counter(s); font: 600 15px/1 var(--display); width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: var(--fg); color: var(--bg); }
