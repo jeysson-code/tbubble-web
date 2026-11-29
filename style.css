@@ -47,6 +47,12 @@ section.wrap { padding-block: 72px; }
 .video { margin: 28px 0 0; }
 .video video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; background: #0b0d12; box-shadow: 0 20px 60px rgba(0,0,0,.18); }
 .video figcaption { margin-top: 10px; color: var(--fg2); font-size: 14px; text-align: center; }
+.clips-h { margin: 44px 0 0; }
+.clips { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin: 16px 0 0; }
+.clip { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.clip video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; background: #0b0d12; box-shadow: 0 10px 30px rgba(0,0,0,.14); }
+.clip figcaption { color: var(--fg2); font-size: 14px; display: flex; flex-direction: column; gap: 2px; }
+.clip figcaption b { color: var(--fg); font-weight: 600; }
 .steps { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; counter-reset: s; }
 .steps li { counter-increment: s; display: flex; flex-direction: column; gap: 8px; }
 .steps li::before { content: counter(s); font: 600 15px/1 var(--display); width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: var(--fg); color: var(--bg); }
